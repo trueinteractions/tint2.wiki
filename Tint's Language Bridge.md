@@ -1,0 +1,59 @@
+Tint uses FFI language bridges to marshal C/C++/Objective-C items back and forth from Javascript.
+
+## OSX/Objective-C Native Bridge
+You can use Objective-C Classes, Frameworks (both built in and external) with Tint.  The language bridge exists at process.bridge.objc and is globally (always) available. 
+
+### Importing a Framework
+
+```Javascript
+process.bridge.objc.Import('SomeFramework');
+```
+
+Once imported the classes, functions, structures and constants are imported onto the process.bridge.objc object. For example if you import Foundation, NSString now exists as a javascript class at process.bridge.objc.NSString. 
+
+### Sending Objective-C Messages
+The following shows an example of how we create native windows using Tint in objective-c. The first step is to import the AppKit framework.  Next, we allocate a new NSWindow class, then initialize it with initWithContentFrame. After an object is established and returned from init we can then use it in a slightly modified objective-c syntax suitable for javascript that follows: object('selectorString', <argument>, 'nextSelectorArg', <argument>);  Note that strings in javascript are cast as const char * (NOT NSString).
+
+```Javascript
+var $ = process.bridge.objc; // done for ease of use.
+$.import('AppKit');
+
+var mywindow = $.NSWindow('alloc')('initWithContentFrame', $.NSMakeRect(0,0,500,500), 
+               'styleMask', ($.NSTitledWindowMask | $.NSClosableWindowMask | $.NSMiniaturizableWindowMask | 
+                             $.NSResizableWindowMask | $.NSTexturedBackgroundWindowMask)
+               'backing', $.NSBackingStoreBuffered,
+               'defer', $.NO);
+
+mywindow('makeKeyAndOrderFront', mywindow);
+mywindow('setTitle', $('This is my title.')); // note strings are const char * in Obj-C, wrapping
+                                              // wrapping it in $() turns it into a NSString for us.
+```
+
+### Creating Objective-C Classes (and Delegates/Protocols)
+
+You can extend any objective-c class using the .extend('NewClassName').  This function is available on all obj-c classes. It returns back a "unsealed" class, unsealed classes can use addMethod, addInstanceMethod to add to it (or overwrite a method on its super class). Once you're ready to use the class use .register() on the unsealed class to finalize it.
+
+The .addClassMethod([selector name], [signature type], function(self, selector, ...) {}); can be used to add class (+) methods. You can add instance methods (-) using the same execution signature but addMethod (rather than addClassMethod) method. Finally once you want the class to be sealed and registered with Objective-C use .register().
+
+So to create a class in objective-c from javascript; 1) use $.SubClass.extend('NameOfNewClass').  It will return an unsealed class.  2) Use the unsealed classes "addMethod" and "addClassMethod" functions to add functionality or overwrite methods on the super class. Finally, 3) once you're ready use "register" on the unsealed class to finalize it. 4) Start using it..
+
+```Javascript
+var $ = process.bridge.objc; // for convenience
+
+var SomeNewClass = $.NSObject.extend('SomeNewClass'); // Extend NSObject to SomeNewClass, inherit its selectors.
+    // Add a new +(void)someSelector:id method.
+    SomeNewClass.addClassMethod('someSelector','v@:@', function(self, selector, someClassArg) {
+        console.log('someSelector executed on the class!');
+    });
+    // Add a new -(id) init: method, it just returns itself.
+    SomeNewClass.addMethod('init:','@@:', function(self, selector) { return self; });
+    // Add a new -(void) someInstanceSelector method, no arguments.
+    SomeNewClass.addMethod('someInstanceSelector','v@:', function(self, selector) {
+        console.log('someInstanceSelector executed on the object!');
+    });
+    SomeNewClass.register(); // Seal it, the class can no longer be modified.
+
+    // lets start using it! After we register, its now on the objc-bridge as $.SomeNewClass
+    var obj = $.SomeNewClass('alloc')('init');
+    obj('someInstanceSelector'); // prints out 'someInstanceSelector executed on the object!'
+```
