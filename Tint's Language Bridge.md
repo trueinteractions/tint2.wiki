@@ -57,3 +57,11 @@ var SomeNewClass = $.NSObject.extend('SomeNewClass'); // Extend NSObject to Some
     var obj = $.SomeNewClass('alloc')('init');
     obj('someInstanceSelector'); // prints out 'someInstanceSelector executed on the object!'
 ```
+
+### Type Encodings
+
+Objective-C has type encodings which are strings that describe a method or functions type. When using addMethod or addClassMethod (when creating your own class) you'll need to refer to the objective-c runtime reference to figure out how to express the signature of the method through the type encoding format:
+
+https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100-SW1
+
+For example 'v@:@' says (returns void, executes an object/class on ':' selector, then takes in an id (@)).  All methods second and third values in the string should be '@:', directly after the return type. 
