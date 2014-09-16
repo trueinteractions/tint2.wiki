@@ -92,9 +92,9 @@ A few notes:
 3. Remember to require('Bridge') or require('Application') (one or the other, or both, no harm will be done).
 
 
-### Accessing native objects from Tint Objects
+### Accessing Native objects from Tint Objects
 
-All of the javascript objects in Tint, (Window, Toolbar, etc) just wrap around these native objects.  Once you have a Tint window, say as the variable "win" you can get the inner NSWindow object with win.native, or the inner NSView (contentView) with win.nativeView.  the "native" and "nativeView" exist on every Tint object and expose its underlying native object (whatever it might be).
+All of the javascript objects in Tint, (Window, Toolbar, etc) just wrap around native objects.  With a Tint window, say as the JS variable "win", access to the inner native object is available through win.native, or the inner native content view object with win.nativeView.  the "native" and "nativeView" exist on every Tint object and expose its underlying native object (whatever it might be, it varies by OS).
 
 ### Common Mistakes
 
