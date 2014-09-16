@@ -1,4 +1,4 @@
-Tint uses FFI language bridges to marshal C/C++/Objective-C items back and forth from Javascript.
+Tint uses FFI language bridges to marshal C/C#/C++/Objective-C items back and forth from Javascript.
 
 NOTE: USE require('Bridge') or require('Application') to setup the native bridge prior to using it!
 
