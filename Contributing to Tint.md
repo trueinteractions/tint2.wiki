@@ -7,16 +7,28 @@ Tint uses javascript runtimes with an event loop integration system to allow jav
 ### Building Tint, GYP and it's Toolchain
 Tint uses GYP as a build toolchain for its projects.  This allows one file to be modified and then subsequently project files for ninja, make, Visual Studio and Xcode to be built. Adding, removing or changing files should be done in tint.gyp, also build/common.gypi and build/config.gypi can be modified to globally change project settings.
 
-To regenerate the project files use:
+To regenerate the project files use (OSX/Linux):
 
 ```bash
 $ ./config.sh
 ```
 
-To build Tint, use
+To build Tint, use (OSX/Linux):
 
 ```bash
 $ ./build.sh
+```
+
+To regenerate the project files use (Windows):
+
+```bash
+C:\Tint\ > config.bat
+```
+
+To build tint use (Windows):
+
+```bash
+C:\Tint\ > build.bat
 ```
 
 ### Platform Specific Files
