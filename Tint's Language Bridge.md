@@ -65,3 +65,30 @@ Objective-C has type encodings which are strings that describe a method or funct
 https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100-SW1
 
 For example 'v@:@' says (returns void, executes an object/class on ':' selector, then takes in an id (@)).  All methods second and third values in the string should be '@:', directly after the return type. 
+
+### Passing By Reference
+
+Below is an example that loads up Apple's recent iPhone keynote using QuickTime classes in QTKit and decodes it into a QTMovie class (although Quicktime is now deprecated for AV Foundation)
+
+```javascript
+> require('Bridge');
+{}
+> process.bridge.objc.import('QTKit')
+undefined
+> process.bridge.objc.QTMovie
+[Class: QTMovie]
+> var errorRef = process.bridge.objc.alloc(process.bridge.objc.NSError).ref()
+> var qtMovie = process.bridge.objc.QTMovie('movieWithURL', process.bridge.objc.NSURL('URLWithString',process.bridge.objc('http://p.events-delivery.apple.com.edgesuite.net/14pijnadfpvkjnfvpijhabdfvpijbadfv09/refs/14oijhbaefvohi9_hd_vod_ref.mov')), 'error', errorRef);
+```
+
+I can then use anything in the obj-c QTMovie class (but I really should learn and adopt AV Foundation as QTKit is now deprecated). 
+
+A few notes:
+
+1. errorRef is a double pointer "reference" to an NSError object, method(selectors) with NSError ** are asking for a pointer to a reference where it can place an error, if an error happens I can use errorRef to find out what happened (its an NSError object). Or it will equal null if no error occured. 
+
+2. It seems weird I passed the string for the url of the apple movie into process.bridge.objc(), but remember NSObject and objective-c uses NSString not "char *" (which javascript uses) so process.bridge.objc() is short hand for allocating a NSString for me quickly so I don't have to create one manually from a ASCII value (or UTF8 Value). 
+
+3. Remember to require('Bridge') or require('Application') (one or the other, or both, no harm will be done).
+
+4. All of the javascript objects in Tint, (Window, Toolbar, etc) just wrap around these native objects.  Once you have a Tint window, say as the variable "win" you can get the inner NSWindow object with win.native, or the inner NSView (contentView) with win.nativeView.  the "native" and "nativeView" exist on every Tint object and expose its underlying native object (whatever it might be).
