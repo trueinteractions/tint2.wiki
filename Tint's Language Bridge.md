@@ -6,7 +6,7 @@ You can use Objective-C Classes, Frameworks (both built in and external) with Ti
 ### Importing a Framework
 
 ```Javascript
-process.bridge.objc.Import('SomeFramework');
+process.bridge.objc.import('SomeFramework');
 ```
 
 Once imported the classes, functions, structures and constants are imported onto the process.bridge.objc object. For example if you import Foundation, NSString now exists as a javascript class at process.bridge.objc.NSString. 
