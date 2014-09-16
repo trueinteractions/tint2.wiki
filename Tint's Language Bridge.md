@@ -98,7 +98,7 @@ All of the javascript objects in Tint, (Window, Toolbar, etc) just wrap around t
 
 ### Common Mistakes
 
-If you receive an error like this: 
+A common error is:
 
 ```javascript
 TypeError: error setting argument 2 - writePointer: Buffer instance expected as third argument
@@ -114,4 +114,4 @@ TypeError: error setting argument 2 - writePointer: Buffer instance expected as 
     at repl.js:249:20
 ```
 
-It means you passed in the wrong type into one of the methods(selectors).  Double check the arguments you passed in, ensure you're wrapping your strings and converting them to NSString.  Also make sure you haven't inappropriately used the class/object (e.g., trying to use a static (+) method on a instance, or an instance method/selector (-) on a class object).
+It means the wrong type or selector was passed into one of the methods(selectors).  Double check the arguments passed in, ensure javascript strings were converted to NSString first (by passing them through process.bridge.objc('my string')).  Also make sure the class hasn't been inappropriately used (e.g., trying to use a static (+) method on a instance, or an instance method/selector (-) on a class object).
