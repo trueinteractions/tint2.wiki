@@ -1,5 +1,26 @@
 Tint uses FFI language bridges to marshal C/C++/Objective-C items back and forth from Javascript.
 
+NOTE: USE require('Bridge') or require('Application') to setup the native bridge prior to using it!
+
+## C# Native Bridge
+You can use .NET Classes, Assemblies (DLL's) (both built in and external) with Tint.  The language bridge exists at process.bridge.dotnet and is globally (always) available. 
+
+### Importing an Assembly
+
+```Javascript
+process.bridge.objc.import('System.Windows.Forms');
+```
+
+or from a dll file.
+
+```Javascript
+process.bridge.dotnet.import('MyAssembly.dll');
+```
+
+The subsequent loaded classes (consts, enums, etc) are loaded onto process.bridge.dotnet. For example, if you wanted to use System.Windows.Forms.Form, you would use process.bridge.objc.import('System.Windows.Forms'); then the class is available at process.bridge.objc.Form.  
+
+C#/C++ (managed) .NET classes are exactly like Javascript classes.  Static methods are on the class, instance methods are on the prototype (e.g., you need to use new Form() taking from the example above). When you create a JS object from the class, you're creating a real .NET object, the constructor in javascript calls the constructor in .NET.  You can execute any method, field, property and pass in JS functions for delegates (this is handled automatically for you, no need to worry about types).
+
 ## OSX/Objective-C Native Bridge
 You can use Objective-C Classes, Frameworks (both built in and external) with Tint.  The language bridge exists at process.bridge.objc and is globally (always) available. 
 
