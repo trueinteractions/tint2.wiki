@@ -21,6 +21,8 @@ The subsequent loaded classes (consts, enums, etc) are loaded onto process.bridg
 
 C#/C++ (managed) .NET classes are exactly like Javascript classes.  Static methods are on the class, instance methods are on the prototype (e.g., you need to use new Form() taking from the example above). When you create a JS object from the class, you're creating a real .NET object, the constructor in javascript calls the constructor in .NET.  You can execute any method, field, property and pass in JS functions for delegates (this is handled automatically for you, no need to worry about types).
 
+In addition Javascript manages your garbage collection.  You do not need to explicitly dispose (just as .NET) any of the classes.  Just loose the reference and its recollected by .NET's CLR and Javascript's V8.
+
 ## OSX/Objective-C Native Bridge
 You can use Objective-C Classes, Frameworks (both built in and external) with Tint.  The language bridge exists at process.bridge.objc and is globally (always) available. 
 
