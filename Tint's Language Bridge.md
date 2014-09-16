@@ -91,4 +91,27 @@ A few notes:
 
 3. Remember to require('Bridge') or require('Application') (one or the other, or both, no harm will be done).
 
-4. All of the javascript objects in Tint, (Window, Toolbar, etc) just wrap around these native objects.  Once you have a Tint window, say as the variable "win" you can get the inner NSWindow object with win.native, or the inner NSView (contentView) with win.nativeView.  the "native" and "nativeView" exist on every Tint object and expose its underlying native object (whatever it might be).
+
+### Accessing native objects from Tint Objects
+
+All of the javascript objects in Tint, (Window, Toolbar, etc) just wrap around these native objects.  Once you have a Tint window, say as the variable "win" you can get the inner NSWindow object with win.native, or the inner NSView (contentView) with win.nativeView.  the "native" and "nativeView" exist on every Tint object and expose its underlying native object (whatever it might be).
+
+### Common Mistakes
+
+If you receive an error like this: 
+
+```javascript
+TypeError: error setting argument 2 - writePointer: Buffer instance expected as third argument
+    at bridge.writePointer (ref.js:730:11)
+    at bridge.set (ref.js:478:13)
+    at bridge.alloc (ref.js:508:13)
+    at ForeignFunction.proxy (_foreign_function.js:48:22)
+    at unwrapper (core.js:300:31)
+    at Class.module.exports.Class.msgSend (class.js:189:34)
+    at Function.rtn [as NSURL] (core.js:374:47)
+    at repl:1:79
+    at REPLServer.self.eval (repl.js:110:21)
+    at repl.js:249:20
+```
+
+It means you passed in the wrong type into one of the methods(selectors).  Double check the arguments you passed in, ensure you're wrapping your strings and converting them to NSString.  Also make sure you haven't inappropriately used the class/object (e.g., trying to use a static (+) method on a instance, or an instance method/selector (-) on a class object).
