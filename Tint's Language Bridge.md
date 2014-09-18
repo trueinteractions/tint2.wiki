@@ -1,8 +1,8 @@
 Tint uses FFI language bridges to marshal C/C#/C++/Objective-C items back and forth from Javascript.
 
-NOTE: USE require('Bridge') or require('Application') to setup the native bridge prior to using it!
+_NOTE: USE require('Bridge') or require('Application') to setup the native bridge prior to using it!_
 
-## .NET C#/C++ Native Bridge
+## .NET C/C#/C++ Native Bridge (Windows)
 You can use .NET Classes, Assemblies (DLL's) (both built in and external) with Tint.  The language bridge exists at process.bridge.dotnet and is globally (always) available. 
 
 ### Importing an Assembly
@@ -17,7 +17,7 @@ or from a dll file.
 process.bridge.dotnet.import('MyAssembly.dll');
 ```
 
-The subsequent loaded classes (consts, enums, etc) are loaded onto process.bridge.dotnet. For example, if you wanted to use System.Windows.Forms.Form, you would use process.bridge.dotnet.import('System.Windows.Forms'); then the class is available at process.bridge.dotnet.Form.  
+The subsequent loaded classes (consts, enums, etc) are loaded onto process.bridge.dotnet. For example, if you wanted to use System.Windows.Forms.Form, you would use process.bridge.dotnet.import('System.Windows.Forms'); then the class is available at its fully qualified namespace path: process.bridge.dotnet.System.Windows.Forms.Form (you can also use process.bridge.dotnet['System.Windows.Forms'].Form).  
 
 C#/C++ (managed) .NET classes are exactly like Javascript classes.  Static methods are on the class, instance methods are on the prototype (e.g., you need to use new Form() taking from the example above). When you create a JS object from the class, you're creating a real .NET object, the constructor in javascript calls the constructor in .NET.  You can execute any method, field, property and pass in JS functions for delegates (this is handled automatically for you, no need to worry about types).
 
@@ -54,11 +54,11 @@ mywindow('setTitle', $('This is my title.')); // note strings are const char * i
 
 ### Creating Objective-C Classes (and Delegates/Protocols)
 
-You can extend any objective-c class using the .extend('NewClassName').  This function is available on all obj-c classes. It returns back a "unsealed" class, unsealed classes can use addMethod, addInstanceMethod to add to it (or overwrite a method on its super class). Once you're ready to use the class use .register() on the unsealed class to finalize it.
+You can extend any objective-c class using the .extend('NewClassName').  This function is available on all obj-c classes. It returns back a "unsealed" class, unsealed classes can use addMethod, addClassMethod to add to it (or overwrite a method on its super class). Once you're ready to use the class use .register() on the unsealed class to finalize it.
 
 The .addClassMethod([selector name], [signature type], function(self, selector, ...) {}); can be used to add class (+) methods. You can add instance methods (-) using the same execution signature but addMethod (rather than addClassMethod) method. Finally once you want the class to be sealed and registered with Objective-C use .register().
 
-So to create a class in objective-c from javascript; 1) use $.SubClass.extend('NameOfNewClass').  It will return an unsealed class.  2) Use the unsealed classes "addMethod" and "addClassMethod" functions to add functionality or overwrite methods on the super class. Finally, 3) once you're ready use "register" on the unsealed class to finalize it. 4) Start using it..
+So to create a class in objective-c from javascript; 1) use $.SuperClass.extend('NameOfNewClass').  It will return an unsealed class.  2) Use the unsealed classes "addMethod" and "addClassMethod" functions to add functionality or overwrite methods on the super class. Finally, 3) once you're ready use "register" on the unsealed class to finalize it. 4) Start using it..
 
 ```Javascript
 var $ = process.bridge.objc; // for convenience
@@ -104,9 +104,9 @@ undefined
 > var qtMovie = process.bridge.objc.QTMovie('movieWithURL', process.bridge.objc.NSURL('URLWithString',process.bridge.objc('http://p.events-delivery.apple.com.edgesuite.net/14pijnadfpvkjnfvpijhabdfvpijbadfv09/refs/14oijhbaefvohi9_hd_vod_ref.mov')), 'error', errorRef);
 ```
 
-I can then use anything in the obj-c QTMovie class (but I really should learn and adopt AV Foundation as QTKit is now deprecated). 
+Any method from the QTMovie class is now accessible on the target video (but really AV foundation should be used as QTKit is now deprecated). 
 
-A few notes:
+_NOTE:_
 
 1. errorRef is a double pointer "reference" to an NSError object, method(selectors) with NSError ** are asking for a pointer to a reference where it can place an error, if an error happens I can use errorRef to find out what happened (its an NSError object). Or it will equal null if no error occured. 
 
