@@ -68,8 +68,8 @@ form1.StartPosition = $.FormStartPosition.CenterScreen;
 form1.Controls.Add(button1);
 // Add button2 to the form.
 form1.Controls.Add(button2);
-// Display the form as a modal dialog box.
-form1.ShowDialog();
+// Display the form, modals block, use normal.
+form1.Show();
 ```
 
 ## OSX/Objective-C Native Bridge
