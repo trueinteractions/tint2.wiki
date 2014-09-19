@@ -17,7 +17,7 @@ or from a dll file.
 process.bridge.dotnet.import('MyAssembly.dll');
 ```
 
-The subsequent loaded classes (consts, enums, etc) are loaded onto process.bridge.dotnet. For example, if you wanted to use System.Windows.Forms.Form, you would use process.bridge.dotnet.import('System.Windows.Forms'); then the class is available at its fully qualified namespace path: process.bridge.dotnet.System.Windows.Forms.Form (you can also use process.bridge.dotnet['System.Windows.Forms'].Form).  
+The subsequent loaded classes (consts, enums, etc) are loaded onto process.bridge.dotnet. For example, if you wanted to use System.Windows.Forms.Form, you would use process.bridge.dotnet.import('System.Windows.Forms'); then the class is available at its fully qualified namespace path: process.bridge.dotnet.System.Windows.Forms.Form.  
 
 C#/C++ (managed) .NET classes are exactly like Javascript classes.  Static methods are on the class, instance methods are on the prototype (e.g., you need to use new Form() taking from the example above). When you create a JS object from the class, you're creating a real .NET object, the constructor in javascript calls the constructor in .NET.  You can execute any method, field, property and pass in JS functions for delegates (this is handled automatically for you, no need to worry about types).
 
@@ -29,9 +29,9 @@ require('Bridge');
 $ = process.bridge.dotnet;
 $.import("System.Windows.Forms");
 $.import("System.Drawing");
-var Form = $.Form;
-var Button = $.Button;
-var Point = $.Point;
+var Form = $.System.Windows.Forms.Form;
+var Button = $.System.Windows.Forms.Button;
+var Point = $.System.Drawing.Point;
 
 
 // Create a new instance of the form.
