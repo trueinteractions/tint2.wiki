@@ -5,16 +5,16 @@ _USE ``require('Bridge')`` or ``require('Application')`` to setup the native bri
 ## .NET C/C#/C++ Native Bridge (Windows)
 You can use .NET Classes, Assemblies (DLL's) (both built in and external) with Tint.  The language bridge exists at process.bridge.dotnet and is globally (always) available. 
 
-### Importing an Assembly
+### Importing a Windows Assembly
 
 ```Javascript
 process.bridge.dotnet.import('System.Windows.Forms');
 ```
 
-or from a dll file.
+or from a dll assembly file.
 
 ```Javascript
-process.bridge.dotnet.import('MyAssembly.dll');
+process.bridge.dotnet.import('C:\\my\\path\\MyAssembly.dll');
 ```
 
 The subsequent loaded classes (consts, enums, etc) are loaded onto process.bridge.dotnet. For example, if you wanted to use System.Windows.Forms.Form, you would use process.bridge.dotnet.import('System.Windows.Forms'); then the class is available at its fully qualified namespace path: process.bridge.dotnet.System.Windows.Forms.Form.  
@@ -23,7 +23,7 @@ C#/C++ (managed) .NET classes are exactly like Javascript classes.  Static metho
 
 In addition Javascript manages your garbage collection.  You do not need to explicitly dispose (just as .NET) any of the classes.  Just loose the reference and its recollected by .NET's CLR and Javascript's V8.
 
-<h3>C#/C++ Example</h3>
+<h3>Windows .NET C/C#/C++ Example</h3>
 ```Javascript
 require('Bridge');
 $ = process.bridge.dotnet;
@@ -72,10 +72,10 @@ form1.Controls.Add(button2);
 form1.Show();
 ```
 
-## OSX/Objective-C Native Bridge
+## OSX Objective-C Native Bridge
 You can use Objective-C Classes, Frameworks (both built in and external) with Tint.  The language bridge exists at process.bridge.objc and is globally (always) available. 
 
-### Importing a Framework
+### Importing an OSX Objective-C Framework
 
 ```Javascript
 process.bridge.objc.import('SomeFramework');
@@ -83,7 +83,7 @@ process.bridge.objc.import('SomeFramework');
 
 Once imported the classes, functions, structures and constants are imported onto the process.bridge.objc object. For example if you import Foundation, NSString now exists as a javascript class at process.bridge.objc.NSString. 
 
-### Sending Objective-C Messages
+### Sending OSX Objective-C Messages
 The following shows an example of how we create native windows using Tint in objective-c. The first step is to import the AppKit framework.  Next, we allocate a new NSWindow class, then initialize it with initWithContentFrame. After an object is established and returned from init we can then use it in a slightly modified objective-c syntax suitable for javascript that follows: object('selectorString', <argument>, 'nextSelectorArg', <argument>);  Note that strings in javascript are cast as const char * (NOT NSString).
 
 ```Javascript
@@ -101,7 +101,7 @@ mywindow('setTitle', $('This is my title.')); // note strings are const char * i
                                               // wrapping it in $() turns it into a NSString for us.
 ```
 
-### Creating Objective-C Classes (and Delegates/Protocols)
+### Creating OSX Objective-C Classes
 
 You can extend any objective-c class using the .extend('NewClassName').  This function is available on all obj-c classes. It returns back a "unsealed" class, unsealed classes can use addMethod, addClassMethod to add to it (or overwrite a method on its super class). Once you're ready to use the class use .register() on the unsealed class to finalize it.
 
@@ -130,7 +130,7 @@ var SomeNewClass = $.NSObject.extend('SomeNewClass'); // Extend NSObject to Some
     obj('someInstanceSelector'); // prints out 'someInstanceSelector executed on the object!'
 ```
 
-### Type Encodings
+### OSX Objective-C Type Encodings
 
 Objective-C has type encodings which are strings that describe a method or functions type. When using addMethod or addClassMethod (when creating your own class) you'll need to refer to the objective-c runtime reference to figure out how to express the signature of the method through the type encoding format:
 
@@ -138,7 +138,7 @@ https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/ObjCRunti
 
 For example 'v@:@' says (returns void, executes an object/class on ':' selector, then takes in an id (@)).  All methods second and third values in the string should be '@:', directly after the return type. 
 
-### Passing By Reference
+### OSX Objective-C/C Passing By Reference
 
 Below is an example that loads up Apple's recent iPhone keynote using QuickTime classes in QTKit and decodes it into a QTMovie class (although Quicktime is now deprecated for AV Foundation)
 
@@ -163,12 +163,7 @@ _NOTE:_
 
 3. Remember to require('Bridge') or require('Application') (one or the other, or both, no harm will be done).
 
-
-### Accessing Native objects from Tint Objects
-
-All of the javascript objects in Tint, (Window, Toolbar, etc) just wrap around native objects.  With a Tint window, say as the JS variable "win", access to the inner native object is available through win.native, or the inner native content view object with win.nativeView.  the "native" and "nativeView" exist on every Tint object and expose its underlying native object (whatever it might be, it varies by OS).
-
-### Common Mistakes
+### OSX Objective-C Common Errors
 
 A common error is:
 
@@ -187,3 +182,7 @@ TypeError: error setting argument 2 - writePointer: Buffer instance expected as 
 ```
 
 It means the wrong type or selector was passed into one of the methods(selectors).  Double check the arguments passed in, ensure javascript strings were converted to NSString first (by passing them through process.bridge.objc('my string')).  Also make sure the class hasn't been inappropriately used (e.g., trying to use a static (+) method on a instance, or an instance method/selector (-) on a class object).
+
+## Accessing Native objects from Tint Objects
+
+All of the javascript objects in Tint, (Window, Toolbar, etc) just wrap around native objects.  With a Tint window, say as the JS variable "win", access to the inner native object is available through win.native, or the inner native content view object with win.nativeView.  the "native" and "nativeView" exist on every Tint object and expose its underlying native object (whatever it might be, it varies by OS).
