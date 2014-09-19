@@ -73,7 +73,18 @@ form1.Show();
 ```
 
 ## OSX Objective-C Native Bridge
-You can use Objective-C Classes, Frameworks (both built in and external) with Tint.  The language bridge exists at process.bridge.objc and is globally (always) available. 
+You can use Objective-C Classes, Frameworks (both built in and external) with Tint.  The language bridge exists at process.bridge.objc and is globally (always) available. The bridge supports:
+
+* Any compiled external or built-in Objective-C Framework (to import)
+* Objective-C Classes, static (+) or instance (-) methods (selectors)
+* Functions (``NSMakeRect, NSLog, etc.``)
+* Variadic Functions (e.g, ``NSLog(@"Foo %@", SomeObject);`` )
+* Block Functions (e.g., ``^(type1 arg1, type2 arg2){ some anonymous function ... }``)
+* Class Properties, Static Structures and Simply Types (e.g., char *, int, etc).
+* Inheriting, overloading, overriding Classes and Methods (Selectors)
+* Extending Classes (or creating new ones from NSObject)
+* Delegates/Protocols
+
 
 ### Importing an OSX Objective-C Framework
 
