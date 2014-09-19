@@ -202,6 +202,17 @@ TypeError: error setting argument 2 - writePointer: Buffer instance expected as 
 
 It means the wrong type or selector was passed into one of the methods(selectors).  Double check the arguments passed in, ensure javascript strings were converted to NSString first (by passing them through process.bridge.objc('my string')).  Also make sure the class hasn't been inappropriately used (e.g., trying to use a static (+) method on a instance, or an instance method/selector (-) on a class object).
 
+## Simple C libraries or C++ objects
+Tint utilities and builds in node-ffi and libffi into its executable for you.  Inspect the process.bridge object for more methods and ways of importing C/C++ objects without reflection. Node-ffi has excellent documentation on how load .so/.dll/.dylib libraries that do not contain meta data or a CLR. If you need additional help see libffi documentation.  
+
+## Limitations
+
+* All executions are performed on the main thread, and cannot be performed on a secondary thread (without instantiating a worker, but, to come!)
+* Executions that take a function and require a call back on a specific thread are not yet supported.  All call backs are routed back to the main thread.
+* Blocking executions that insist on running within the main thread (e.g., application event loops, however this is builtin to Tint).
+* Creating destructors (or destructor callbacks) from JS, however both Objective-C and .NET C++/C# objects automatically call their destructors/release when removed from v8's environment for garbage collection purposes.
+* Overloaded methods that vary in meta-data only.  NOTE: Overloaded methods match by type signature, this only applies for private/public methods that use the "context" of the call (e.g., private/public) to select one or the other (e.g., very rare).
+
 ## Accessing Native objects from Tint Objects
 
 All of the javascript objects in Tint, (Window, Toolbar, etc) just wrap around native objects.  With a Tint window, say as the JS variable "win", access to the inner native object is available through win.native, or the inner native content view object with win.nativeView.  the "native" and "nativeView" exist on every Tint object and expose its underlying native object (whatever it might be, it varies by OS).
