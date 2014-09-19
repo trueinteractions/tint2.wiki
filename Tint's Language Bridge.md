@@ -3,7 +3,15 @@ Tint uses FFI language bridges to marshal C/C#/C++/Objective-C items back and fo
 _USE ``require('Bridge')`` or ``require('Application')`` to setup the native bridge first_
 
 ## .NET C/C#/C++ Native Bridge (Windows)
-You can use .NET Classes, Assemblies (DLL's) (both built in and external) with Tint.  The language bridge exists at process.bridge.dotnet and is globally (always) available. 
+You can use .NET Classes, Assemblies (DLL's) (both built in and external) with Tint.  The language bridge exists at process.bridge.dotnet and is globally (always) available. The language bridge supports:
+
+* Ability to import any managed C (idiomatic), C# or C++ symbol (and use it)
+* Import any .NET Assembly (either built-in or by path)
+* Any .NET or managed Class (instantiate or build your own)
+* Properties, and Fields (set/get)
+* WinForms / WPF and MFC Controls (The application loop GetMessage/Translate/Dispatch is handled for you).
+* Static/instance methods or functions
+* Built-in types (uint, DWORD, struct, etc)
 
 ### Importing a Windows Assembly
 
