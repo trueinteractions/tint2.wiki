@@ -36,7 +36,7 @@ GYP automatically filters files based on the platform by the suffix (not extensi
 
 
 ### Unit Testing & GUI Testing
-Tint has a set of GUI-tools to create real mouse, scroll, touch and keyboard events.  You'll find these javascript functions in test/tools/utilities.js.  This allows us to test GUI functionality. Testing the GUI functionality is pivotal to Tint's success and has proved extremely useful.  All unit tests are automatically ran by our continuous integration system (travis-ci for Linux, iOS and OS X) and Azure for Windows. Any javascript file added to ./test/ is automatically treated as a unit test.  See existing tests for examples on how to use these. 
+Tint has a set of GUI-tools to create real mouse, scroll, touch and keyboard events.  You'll find these javascript functions in test/tools/utilities.js.  This allows us to test GUI functionality. Testing the GUI functionality is pivotal to Tint's success and has proved extremely useful.  All unit tests are automatically ran by our continuous integration system (travis-ci for Linux, iOS and OS X) and Appveyor for Windows. Any javascript file added to ./test/ is automatically treated as a unit test.  See existing tests for examples on how to use these. 
 
 To run all unit tests, use:
 
