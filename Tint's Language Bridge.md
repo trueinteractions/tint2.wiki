@@ -48,6 +48,9 @@ window.addEventListener('MouseDown', function(sender, eventargs) {
 
 Note, you can use addEventListener for any event, regardless of its type signature (this is automatically resolved via reflection).
 
+### WPF, WinForms and MFC
+The main event loop for the application (note, NOT winproc or Window message loop) is handled and dispatches messages to all WinForms, MFC and WPF windows created.  While you cannot EASILY intermix controls between WPF/MFC/WinForms there's no restrictions on one window being MFC+GDI, and another being WPF or WinForms.  Tint is compatible with any creation method. Note that MFC may be more difficult as reflection is not available and syntax requires using the FFI bridge rather than .NET assembly imports.
+
 <h3>Windows .NET C/C#/C++ Example</h3>
 ```Javascript
 require('Bridge');
