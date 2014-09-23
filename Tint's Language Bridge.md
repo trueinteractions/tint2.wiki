@@ -36,6 +36,16 @@ In addition Javascript manages your garbage collection.  You do not need to expl
 ### Listening to Events and Adding Delegates
 Instead of using the C# event syntax of ``SomeObject.Event += Delegate`` in javascript you can either use the .NET delegate class to manually create a delegate and assign it to the event (just as you would in C++) or you can use the shortcut provided by the language bridge: ``addEventListener``.  This takes two parameters, the first is the name of the event, the second is the callback function to execute on the event. The callback function (when the event occurs) is executed and passed two arguments, the .NET Object that caused the event (sender) as a ``System::Object`` and second, the base ``System::EventArgs`` that holds the arguments to the callback.
 
+```Javascript
+$ = process.bridge.dotnet; // done for brevity...
+$.import('System.Windows');
+var window = new $.System.Windows.Window();
+// Implements the MouseDown event on System.Windows.Window class in .NET
+window.addEventListener('MouseDown', function(sender, eventargs) { console.log('mouse down'); });
+```
+
+Note, you can use addEventListener for any event, regardless of its type signature (this is automatically resolved via reflection).
+
 <h3>Windows .NET C/C#/C++ Example</h3>
 ```Javascript
 require('Bridge');
