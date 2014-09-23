@@ -15,11 +15,13 @@ You can use .NET Classes, Assemblies (DLL's) (both built in and external) with T
 
 ### Importing a Windows Assembly
 
+Import a common assembly contained in any DLL search path;
+
 ```Javascript
 process.bridge.dotnet.import('System.Windows.Forms');
 ```
 
-or from a dll assembly file.
+or from a dll assembly file by a specific path;
 
 ```Javascript
 process.bridge.dotnet.import('C:\\my\\path\\MyAssembly.dll');
