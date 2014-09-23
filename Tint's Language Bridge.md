@@ -41,7 +41,9 @@ $ = process.bridge.dotnet; // done for brevity...
 $.import('System.Windows');
 var window = new $.System.Windows.Window();
 // Implements the MouseDown event on System.Windows.Window class in .NET
-window.addEventListener('MouseDown', function(sender, eventargs) { console.log('mouse down'); });
+window.addEventListener('MouseDown', function(sender, eventargs) { 
+   console.log('mouse down!'); 
+});
 ```
 
 Note, you can use addEventListener for any event, regardless of its type signature (this is automatically resolved via reflection).
