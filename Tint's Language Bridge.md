@@ -27,9 +27,14 @@ process.bridge.dotnet.import('C:\\my\\path\\MyAssembly.dll');
 
 The subsequent loaded classes (consts, enums, etc) are loaded onto process.bridge.dotnet. For example, if you wanted to use System.Windows.Forms.Form, you would use process.bridge.dotnet.import('System.Windows.Forms'); then the class is available at its fully qualified namespace path: process.bridge.dotnet.System.Windows.Forms.Form.  
 
+### Using C#/C++ .NET Windows Objects
+
 C#/C++ (managed) .NET classes are exactly like Javascript classes.  Static methods are on the class, instance methods are on the prototype (e.g., you need to use new Form() taking from the example above). When you create a JS object from the class, you're creating a real .NET object, the constructor in javascript calls the constructor in .NET.  You can execute any method, field, property and pass in JS functions for delegates (this is handled automatically for you, no need to worry about types).
 
 In addition Javascript manages your garbage collection.  You do not need to explicitly dispose (just as .NET) any of the classes.  Just loose the reference and its recollected by .NET's CLR and Javascript's V8.
+
+### Listening to Events and Adding Delegates
+Instead of using the C# event syntax of ``SomeObject.Event += Delegate`` in javascript you can either use the .NET delegate class to manually create a delegate and assign it to the event (just as you would in C++) or you can use the shortcut provided by the language bridge: ``addEventListener``.  This takes two parameters, the first is the name of the event, the second is the callback function to execute on the event. The callback function (when the event occurs) is executed and passed two arguments, the .NET Object that caused the event (sender) as a ``System::Object`` and second, the base ``System::EventArgs`` that holds the arguments to the callback.
 
 <h3>Windows .NET C/C#/C++ Example</h3>
 ```Javascript
