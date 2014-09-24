@@ -101,6 +101,9 @@ form1.Controls.Add(button2);
 // Display the form, modals block, use normal.
 form1.Show();
 ```
+### .NET Common Errors
+
+* If you receive `System.BadImageFormatException` when importing, you're most likely importing a Win32 classic DLL.
 
 ## OSX Objective-C Native Bridge
 You can use Objective-C Classes, Frameworks (both built in and external) with Tint.  The language bridge exists at process.bridge.objc and is globally (always) available. The bridge supports:
