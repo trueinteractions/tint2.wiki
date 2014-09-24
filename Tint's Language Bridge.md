@@ -35,7 +35,45 @@ C#/C++ (managed) .NET classes are exactly like Javascript classes.  Static metho
 
 In addition Javascript manages your garbage collection.  You do not need to explicitly dispose (just as .NET) any of the classes.  Just loose the reference and its recollected by .NET's CLR and Javascript's V8.
 
+### Creating C#/C++ .NET Classes From Javascript
+
+To create new objects in javascript you can use the bridge to define a new object.  All objects must inherit (or extend) from a previous object, therefore you'll need to pick a base class, System.Object will do fine. 
+
+```javascript
+$ = process.bridge.dotnet; // for brevity.
+var protoClass = $.System.Object.extend('MyNewClass'); // creates a new class "template"
+protoClass.addMethod(
+  "myMethod", // The method name
+  false, // static or instance, true = static, false = instance, 
+  true, // public=true, private = false, protected does not exist in runtime.
+  false, // whether to override an existing method name.
+  $.System.Boolean, // the return type, lets go with true/false.
+  [ $.System.String ], // The argument types it takes as an array.
+  function(someString) { // Some javascript function to exec when myMethod is called
+    console.log(someString);
+    return false; // must return type "System.Boolean"
+  }
+);
+var MyNewClass = protoClass.register(); // create a new REAL class. 
+
+// Now we can create a new instance:
+var inst = new MyNewClass();
+inst.myMethod('This is a c++ DOT net class, but in JS!');
+```
+
+The proto class or class "template" has the following methods, once you're finished with modifying the class you can register it with the register() method.  The register method returns back the new .NET class.
+
+```javascript
+var ProtoClass = process.bridge.dotnet.System.Object.extend(className)
+ProtoClass.addConstructor = function(public, types, callback)
+ProtoClass.addMethod = function(name, static, public, override, retType, types, callback)
+ProtoClass.addProperty = function(name, static, public, readOnly, propType, value) 
+ProtoClass.addField = function(name, static, public, readOnly, propType, value)
+ProtoClass.register = function() // returns the new .NET class.
+```
+
 ### Listening to Events and Adding Delegates
+
 Instead of using the C# event syntax of ``SomeObject.Event += Delegate`` in javascript you can either use the .NET delegate class to manually create a delegate and assign it to the event (just as you would in C++) or you can use the shortcut provided by the language bridge: ``addEventListener``.  This takes two parameters, the first is the name of the event, the second is the callback function to execute on the event. The callback function (when the event occurs) is executed and passed two arguments, the .NET Object that caused the event (sender) as a ``System::Object`` and second, the base ``System::EventArgs`` that holds the arguments to the callback.
 
 ```Javascript
