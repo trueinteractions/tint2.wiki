@@ -1,3 +1,9 @@
+# Getting Started with Node, Tint & .NET #
+1. Download the current binaries for Tint from our github releases.
+2. The runtime can be executed by the command or powershell prompt (e.g., ``` tint some.js ```). 
+3. Import your DLL's (see below) or use any built in .NET CLR, including WPF or Winforms.
+4. Integrate or use any node library using npm. 
+
 ## .NET C/C#/C++ Native Bridge (Windows)
 You can use .NET Classes, Assemblies (DLL's) (both built in and external) with Tint.  The language bridge exists at process.bridge.dotnet and is globally (always) available. The language bridge supports:
 
