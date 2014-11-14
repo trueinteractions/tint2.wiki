@@ -1,3 +1,8 @@
+# Getting Started with Node, Tint and Objective-C #
+1. Download the current binaries for Tint from our github releases.
+2. The runtime can be executed by the command prompt (e.g., ``` tint some.js ```). 
+3. Import any existing system framework (e.g., appkit) or import your own framework.
+4. Integrate or use any node library using npm. 
 
 ## OSX Objective-C Native Bridge
 You can use Objective-C Classes, Frameworks (both built in and external) with Tint.  The language bridge exists at process.bridge.objc and is globally (always) available. The bridge supports:
