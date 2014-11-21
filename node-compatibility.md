@@ -2,7 +2,7 @@ Tint is fully compatible with node.
 
 What does this mean?
 
-* Binary compatibility - Node compiled projects work with Tint, without modification.
+* Binary compatibility - Node compiled projects work with Tint, without modification. C++ object, C functions, calling conventions and the C++/C API and exported symbols are the same as in Node.
 * Command line compatibility - Node command line arguments are honored by Tint.
 * Event loop order and contract - Tint executes event loop callbacks in the same order as Node.
 * API compatibility - Any and all API's and their behavior is retained by Tint.
