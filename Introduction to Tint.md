@@ -1,7 +1,13 @@
 # Overview
 
 ### Tint in a nutshell.
-Tint uses javascript runtimes with an event loop integration system to allow javascript to run in-tandum (safely) with the applications main thread. This is done through the modules/Runtime folder.  In addition Tint does not (via the compiler) include bindings for OS integration.  It uses an FFI language bridge (OS X uses objective-c/c, while Windows uses c#/c) to access and marshall native objects back-and-forth from javascript to the OS. This allows for rapid development of modules and OS integration methods (along with native widgets).  Note that all javascript callbacks are ran on the main thread to ensure thread safety (even if they are called by a delegate in the OS on a separate thread).  This helps alleviate many issues of thread concurrency and safety in Javascript. With the exception of workers no javascript is ever executed outside of the main thread.
+
+* Uses node as its 'base'.
+* Adds the ability to integrate the application event loops for Windows and OSX platforms into the libuv event loop and V8 Thread.
+* Provides a toll-free bridge to Objective-C and .NET objects/classes.
+* Provides a non-toll-free bridge to native C++/C functions and classes.
+* Integrates the CLR and Objective-C garbage collection mechanism's into V8 automatically.
+* Provides a set of built-in javascript classes (Windows, Application) for ease-of-use and rapid development.
 
 
 ### Building Tint, GYP and it's Toolchain
