@@ -4,6 +4,9 @@
 3. Import any existing system framework (e.g., appkit) or import your own framework.
 4. Integrate or use any node library using npm. 
 
+## Which OSX API is best with Tint?
+Using Cocoa or CG API's are generally not allowed within the Apple Store. It's best stick to using the NS* or UI* objective-c classes and "Core" or "Foundation" sets. Use of apple script or other tools is discouraged but possible.
+
 ## OSX Objective-C Native Bridge
 You can use Objective-C Classes, Frameworks (both built in and external) with Tint.  The language bridge exists at process.bridge.objc and is globally (always) available. The bridge supports:
 
