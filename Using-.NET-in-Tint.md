@@ -1,8 +1,12 @@
-# Getting Started with Node, Tint & .NET #
+# Getting Started #
 1. Download the current binaries for Tint from our github releases.
 2. The runtime can be executed by the command or powershell prompt (e.g., ``` tint some.js ```). 
 3. Import your DLL's (see below) or use any built in .NET CLR, including WPF or Winforms.
 4. Integrate or use any node library using npm. 
+
+## A note on WPF vs. WinForms vs. MFC
+
+While its fine for users to deal with any (and all of) these frameworks combined, only WPF should be used within Tint SDK as WinForms/MFC are not DPI aware and return in-accurate bounds, unscaled text, and non-conforming accessibility settings.  For example; the WorkArea calculations through WinForms and WFC (getclientworkarea) do not factor in high-DPI and produce twice the size of values as WPF which is DPI aware.
 
 ## .NET C/C#/C++ Native Bridge (Windows)
 You can use .NET Classes, Assemblies (DLL's) (both built in and external) with Tint.  The language bridge exists at process.bridge.dotnet and is globally (always) available. The language bridge supports:
