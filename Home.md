@@ -2,4 +2,5 @@ This wiki is designed for contributors. It is not intended as documentation to u
 
 * [Overview of Tint](https://github.com/trueinteractions/tint2/wiki/Contributing-to-Tint)
 * Information on using [Tint's Language Bridge](https://github.com/trueinteractions/tint2/wiki/Tint's-Language-Bridge).
-
+    * [Using Windows Native Objects](https://github.com/trueinteractions/tint2/wiki/Using-.NET-in-Tint)
+    * [Using Objective-C Native Objects](https://github.com/trueinteractions/tint2/wiki/Using-Objective-C-in-Tint)
