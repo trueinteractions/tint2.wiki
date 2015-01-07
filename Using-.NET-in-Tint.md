@@ -4,7 +4,7 @@
 3. Import your DLL's (see below) or use any built in .NET CLR, including WPF or Winforms.
 4. Integrate or use any node library using npm. 
 
-## A note on WPF vs. WinForms vs. MFC
+## Which is the right windows framework to use with Tint?
 
 While its fine for users to deal with any (and all of) these frameworks combined, only WPF should be used within Tint SDK as WinForms/MFC are not DPI aware and return in-accurate bounds, unscaled text, and non-conforming accessibility settings.  For example; the WorkArea calculations through WinForms and WFC (getclientworkarea) do not factor in high-DPI and produce twice the size of values as WPF which is DPI aware.
 
