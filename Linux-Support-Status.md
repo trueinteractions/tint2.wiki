@@ -3,7 +3,7 @@
 * Add configuration params for linux to build steps (DONE)
 * Add application GTK boot-event loop to node (DONE)
 * Add build system (circle-ci?) (in progress)
-* Add bridge runtime support (gobject introspection), currently using GIR. (in progress)
+* Add bridge runtime support using GIR, needs upgrade to v0.12.0 (in progress)
 * Add linux support to unit tests 
 * Add gtk auto-layout support (see cassowary constraint solver) 
 * Add windows, control, container javascript object
