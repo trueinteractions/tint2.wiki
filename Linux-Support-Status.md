@@ -14,3 +14,10 @@
 * Full pass of existing unit tests 
 
 
+### Using native modules (GIR) in Tint ###
+GObject Introspection is a library that retrieves or reflects other C/C++ classes back to Javascript thats built in to Tint (using node-gir). The module interface can be found after using require('Bridge') at ``process.bridge.gobj``
+
+Currently theres only two methods search_path() and load(), load takes one argument, the name of the library to load (for example ``var libxml = process.bridge.gobj.load('libxml2');``) For more info on using native objects see: https://github.com/creationix/node-gir/tree/master/examples
+
+
+
