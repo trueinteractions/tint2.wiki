@@ -20,10 +20,10 @@ GObject Introspection is a library that retrieves or reflects other C/C++ classe
 Currently theres only two methods search_path() and load(), load takes one argument, the name of the library to load (for example ``var libxml = process.bridge.gobj.load('libxml2');``) For more info on using native objects see: https://github.com/creationix/node-gir/tree/master/examples
 
 
-### Using GTK in Tint ###
-```
+### Opening a Window in GTK ###
+```javascript
 require('Bridge');
-var $ = process.bridge.gobj.import('Gtk','3.0');
-// $ now contains every GTK3 class/function/etc.
-
+var gtk = process.bridge.gobj.load('Gtk', '3.0');
+var win = new gtk.Window({type:gtk.WindowType.toplevel, title:'Hello World'});
+win.show();
 ```
