@@ -12,7 +12,7 @@
 * Add webview, textinput, etc javascript classes
 * Add linux documentation
 * Full pass of existing unit tests 
-
+* Add packaging support..... ?..
 
 ### Using native modules (GIR) in Tint ###
 GObject Introspection is a library that retrieves or reflects other C/C++ classes back to Javascript thats built in to Tint (using node-gir). The module interface can be found after using require('Bridge') at ``process.bridge.gobj``
