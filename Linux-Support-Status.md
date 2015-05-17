@@ -1,11 +1,25 @@
-* Add linux dependencies and build support to tools.sh (DONE)
-* Add linux support for gyp (DONE)
-* Add configuration params for linux to build steps (DONE)
-* Add application GTK boot-event loop to node (DONE)
-* node-gir needs upgrade to v0.12.0 (DONE)
-* Build in bridge (modules/Bridge/Bridge_gtk.js) based on libraries/gir/gir.js to import objects (DONE).
-* Memory tests for GIR/gobject introspection on GIR. (DONE)
-* Performance tests for GIR/gobject introspection on GIR. (DONE)
+### Contributing to the Linux Build ###
+
+This contains information for individuals who want to contribute to the Linux build of Tint. To start, ensure you've installed and met the dependencies listed in the README.md.  You can also find compilation/build instructions there too.
+
+There are two major items that need to be accomplished in GTK:
+
+1. Support of the same auto-layout system within Gtk. The cassowary constraint solver is used in Windows to accomplish this.  To my knowledge, no system is supported in Gtk to provide auto-layout support. You can see the port to Windows (which is a loose WPF wrapper around the CCS C++ implementation at https://github.com/trueinteractions/wpf-autolayout/, effectively if no existing auto layout implementation exists the implementation at the previous URL would need to be ported to Gtk).
+2. Creating GTK versions of all of the classes in Tint (window, button, etc) within Gtk, some of these should be fairly straight forward (e.g., WebView ports Gtk's implementation of webview, Window to Gtk's Window). Much of this work is making sure the values/behavior/actions are the same on linux vs other operating systems.  This is mostly defined by the existing API in our docs, and the unit tests.
+
+For more information on minor items that need to be done, see below.
+
+
+### Linux Status ###
+
+* ~~Add linux dependencies and build support to tools.sh~~ (DONE)
+* ~~Add linux support for gyp~~ (DONE)
+* ~~Add configuration params for linux to build steps~~ (DONE)
+* ~~Add application GTK boot-event loop to node~~ (DONE)
+* ~~node-gir needs upgrade to v0.12.0~~ (DONE)
+* ~~Build in bridge (modules/Bridge/Bridge_gtk.js) based on libraries/gir/gir.js to import objects~~ (DONE).
+* ~~Memory tests for GIR/gobject introspection on GIR.~~ (DONE)
+* ~~Performance tests for GIR/gobject introspection on GIR.~~ (DONE)
 * Add build system (circle-ci?) (in progress)
 * Add linux support to unit tests 
 * Add gtk auto-layout support (see cassowary constraint solver) 
